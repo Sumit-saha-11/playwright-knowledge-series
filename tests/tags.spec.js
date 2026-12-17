@@ -1,34 +1,30 @@
 import { test, expect } from '@playwright/test';
 
 async function openApp(page) {
-  await page.goto('/');
-  await page.getByPlaceholder('Username').fill('standard_user');
-  await page.getByPlaceholder('Password').fill('secret_sauce');
-  await page.getByRole('button', { name: 'Login' }).click();
+  await page.goto('https://demo.playwright.dev/todomvc');
 }
 
-test('smoke: opens the inventory page', { tag: '@smoke' }, async ({ page }) => {
+test('smoke: opens TodoMVC', { tag: '@smoke' }, async ({ page }) => {
   await openApp(page);
-  await expect(page).toHaveURL(/inventory\.html/);
-  await expect(page.getByText('Products', { exact: true })).toBeVisible();
+  await expect(page).toHaveTitle(/TodoMVC/);
+  await expect(page.getByPlaceholder('What needs to be done?')).toBeVisible();
 });
 
-test('smoke: adds a product', { tag: '@smoke' }, async ({ page }) => {
+test('smoke: adds a todo', { tag: '@smoke' }, async ({ page }) => {
   await openApp(page);
-  await page.getByRole('button', { name: 'Add to cart' }).first().click();
-  await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
+  const input = page.getByPlaceholder('What needs to be done?');
+  await input.fill('Tagged smoke test');
+  await input.press('Enter');
+  await expect(page.getByText('Tagged smoke test')).toBeVisible();
 });
 
-test('slow: completes checkout', { tag: '@slow' }, async ({ page }) => {
+test('slow: completes and clears a todo', { tag: '@slow' }, async ({ page }) => {
   test.slow();
   await openApp(page);
-  await page.getByRole('button', { name: 'Add to cart' }).first().click();
-  await page.locator('.shopping_cart_link').click();
-  await page.getByRole('button', { name: 'Checkout' }).click();
-  await page.getByPlaceholder('First Name').fill('Sumit');
-  await page.getByPlaceholder('Last Name').fill('Saha');
-  await page.getByPlaceholder('Zip/Postal Code').fill('700001');
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByRole('button', { name: 'Finish' }).click();
-  await expect(page.getByText('Thank you for your order!')).toBeVisible();
+  const input = page.getByPlaceholder('What needs to be done?');
+  await input.fill('Remove me');
+  await input.press('Enter');
+  await page.locator('.todo-list .toggle').check();
+  await page.getByRole('button', { name: 'Clear completed' }).click();
+  await expect(page.getByText('Remove me')).toHaveCount(0);
 });

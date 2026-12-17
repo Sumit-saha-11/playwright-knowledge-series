@@ -1,19 +1,16 @@
 import { test, expect } from '@playwright/test';
 
 // Hooks control setup and cleanup around tests.
-test.describe('Sauce Demo hooks', () => {
+test.describe('TodoMVC hooks', () => {
   test.beforeAll(() => {
     console.log('beforeAll: run once before this group');
   });
 
   test.beforeEach(async ({ page }) => {
-    await page.goto('/', {
+    await page.goto('https://demo.playwright.dev/todomvc', {
       waitUntil: 'domcontentloaded',
       timeout: 60000,
     });
-    await page.getByPlaceholder('Username').fill('standard_user');
-    await page.getByPlaceholder('Password').fill('secret_sauce');
-    await page.getByRole('button', { name: 'Login' }).click();
   });
 
   test.afterEach(async ({ page }) => {
@@ -25,16 +22,15 @@ test.describe('Sauce Demo hooks', () => {
     console.log('afterAll: run once after this group');
   });
 
-  test('shows the inventory after login', async ({ page }) => {
-    await expect(page).toHaveURL(/inventory\.html/);
-    await expect(page.getByText('Products', { exact: true })).toBeVisible();
+  test('opens the TodoMVC app', async ({ page }) => {
+    await expect(page).toHaveTitle(/TodoMVC/);
+    await expect(page.getByPlaceholder('What needs to be done?')).toBeVisible();
   });
 
-  test('adds a product to the cart', async ({ page }) => {
-    await page.getByRole('button', { name: 'Add to cart' }).first().click();
-    await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
-    await page.locator('.shopping_cart_link').click();
-    await expect(page).toHaveURL(/cart\.html/);
-    await expect(page.locator('.cart_item')).toHaveCount(1);
+  test('adds a todo', async ({ page }) => {
+    const input = page.getByPlaceholder('What needs to be done?');
+    await input.fill('Learn Playwright hooks');
+    await input.press('Enter');
+    await expect(page.getByText('Learn Playwright hooks')).toBeVisible();
   });
 });

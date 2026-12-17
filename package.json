@@ -1,15 +1,12 @@
 {
   "name": "day-7",
   "version": "1.0.0",
-  "description": "A beginner-friendly Playwright Test learning project using Sauce Demo.",
+  "description": "A beginner-friendly Playwright Test learning project using TodoMVC.",
   "private": true,
   "scripts": {
     "test": "playwright test",
     "test:hooks": "playwright test tests/hooks.spec.js",
     "test:tags": "playwright test tests/tags.spec.js",
-    "test:organize": "playwright test organize --project=chromium",
-    "test:organize:smoke": "playwright test organize --grep @smoke --project=chromium",
-    "test:organize:non-smoke": "playwright test organize --grep-invert @smoke --project=chromium",
     "test:smoke": "playwright test --grep @smoke",
     "test:slow": "playwright test --grep @slow",
     "test:not-smoke": "playwright test --grep-invert @smoke",

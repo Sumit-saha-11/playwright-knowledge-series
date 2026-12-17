@@ -1,10 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 async function openApp(page) {
-  await page.goto('/');
-  await page.getByPlaceholder('Username').fill('standard_user');
-  await page.getByPlaceholder('Password').fill('secret_sauce');
-  await page.getByRole('button', { name: 'Login' }).click();
+  await page.goto('https://demo.playwright.dev/todomvc');
 }
 
 test('skip: this test does not run', async () => {
@@ -12,7 +9,7 @@ test('skip: this test does not run', async () => {
 });
 
 test.fixme('fixme: known problem, does not run', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
+  await page.goto('https://demo.playwright.dev/todomvc');
 });
 
 test('fail: expected failure example', async () => {
@@ -23,7 +20,7 @@ test('fail: expected failure example', async () => {
 test('slow: triple timeout example', async ({ page }) => {
   test.slow();
   await openApp(page);
-  await expect(page).toHaveURL(/inventory\.html/);
+  await expect(page).toHaveTitle(/TodoMVC/);
 });
 
 test('links a bug in the HTML report', {
@@ -33,10 +30,10 @@ test('links a bug in the HTML report', {
   },
 }, async ({ page }) => {
   await openApp(page);
-  await expect(page).toHaveURL(/inventory\.html/);
+  await expect(page).toHaveTitle(/TodoMVC/);
 });
 
 // test.only('only: runs a single test', async ({ page }) => {
 //   await openApp(page);
-//   await expect(page).toHaveURL(/inventory\.html/);
+//   await expect(page).toHaveTitle(/TodoMVC/);
 // });
