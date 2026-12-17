@@ -1,12 +1,7 @@
 import { test, expect } from '@playwright/test';
 
-/*
- * HOW TO RUN THIS FILE
- * ------------------------------------------------------------
- * Headless: npx playwright test tests/organize.spec.js --project=chromium
- * Headed:   npx playwright test tests/organize.spec.js --headed --project=chromium
- * Smoke only: npx playwright test tests/organize.spec.js --grep @smoke --headed
- */
+/* Headless: npx playwright test tests/organize.spec.js --project=chromium */
+/* Headed: npx playwright test tests/organize.spec.js --headed --project=chromium */
 
 test.describe('Sauce Demo organized tests', () => {
   test.beforeEach(async ({ page }) => {

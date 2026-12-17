@@ -2,16 +2,13 @@ import { test, expect } from '@playwright/test';
 
 /*
  * HOW TO RUN THIS FILE
- * ------------------------------------------------------------
  * Headless: npx playwright test tests/hooks.spec.js --project=chromium
  * Headed:   npx playwright test tests/hooks.spec.js --headed --project=chromium
  * NPM:      npm run test:hooks
  */
 
 test.describe('Sauce Demo hooks', () => {
-  test.beforeAll(() => {
-    console.log('beforeAll: run once before this group');
-  });
+  test.beforeAll(() => console.log('beforeAll: run once before this group'));
 
   test.beforeEach(async ({ page }) => {
     await page.goto('https://www.saucedemo.com/', { waitUntil: 'domcontentloaded', timeout: 60000 });
@@ -25,9 +22,7 @@ test.describe('Sauce Demo hooks', () => {
     console.log('afterEach: cleanup for the completed test');
   });
 
-  test.afterAll(() => {
-    console.log('afterAll: run once after this group');
-  });
+  test.afterAll(() => console.log('afterAll: run once after this group'));
 
   test('shows the inventory after login', async ({ page }) => {
     await expect(page).toHaveURL(/inventory\.html/);
