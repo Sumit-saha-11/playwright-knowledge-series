@@ -1,7 +1,7 @@
 {
   "name": "day-7",
   "version": "1.0.0",
-  "description": "A beginner-friendly Playwright Test learning project using TodoMVC.",
+  "description": "A beginner-friendly Playwright Test learning project using Sauce Demo.",
   "private": true,
   "scripts": {
     "test": "playwright test",
