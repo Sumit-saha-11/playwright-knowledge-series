@@ -4,49 +4,20 @@
 ![JavaScript](https://img.shields.io/badge/Language-JavaScript-f7df1e?logo=javascript&logoColor=black)
 ![Practice](https://img.shields.io/badge/Practice-Sauce%20Demo-red)
 
-A 30-day Playwright knowledge series by **Sumit Saha**. This repository contains tested JavaScript examples that help testers move from manual testing to practical Playwright automation.
+A 30-day Playwright knowledge series by **Sumit Saha**. This repository helps testers move from manual testing to practical Playwright automation through short, runnable JavaScript examples.
 
 ## Purpose
 
 The goal of this series is to help more people learn Playwright with confidence.
 
 - Explain automation in simple language for manual testers and junior QA engineers
-- Turn every concept into one short, runnable example
-- Teach locators, waits, assertions, hooks, fixtures, reports, debugging, and CI
-- Show complete code from setup through a full framework
-- Demonstrate how to verify real behavior and create test evidence
+- Turn each Playwright concept into one small, runnable example
+- Teach locators, waits, assertions, hooks, fixtures, reports, debugging, CI/CD, and AI-assisted testing
+- Help learners build a complete, maintainable browser automation framework
+- Demonstrate how to verify real behavior and create useful test evidence
 - Encourage learners to run, change, break, and improve every example
 
-Each topic follows the same learning pattern: explain the problem, show how Playwright solves it, define unfamiliar terms, list requirements, provide exact commands, run a small hands-on example, and share key takeaways.
-
-## Day 7: Hooks, Tags and Annotations
-
-This repository currently demonstrates the Day 7 topic using Sauce Demo.
-
-### Hooks
-
-| Hook | Runs |
-|---|---|
-| `test.beforeAll()` | Once before the test group |
-| `test.beforeEach()` | Before every test in the group |
-| `test.afterEach()` | After every test in the group |
-| `test.afterAll()` | Once after the test group |
-
-### Tags
-
-- `@smoke` identifies fast, important checks.
-- `@slow` identifies a longer checkout workflow.
-- `test.slow()` triples the test timeout.
-- `--grep @smoke` runs matching tests.
-- `--grep-invert @smoke` excludes matching tests.
-
-### Annotations
-
-- `test.skip()` marks a test as skipped.
-- `test.fixme()` marks a known unfinished or broken test.
-- `test.fail()` marks an intentionally failing assertion.
-- `test.slow()` provides extra test time.
-- Custom annotations can link defects or add evidence to reports.
+Each topic follows the same learning pattern: explain the problem, show how Playwright solves it, define unfamiliar terms, list requirements, provide exact commands, use a small hands-on example, and share key takeaways.
 
 ## 30-day roadmap
 
@@ -110,6 +81,21 @@ This repository currently demonstrates the Day 7 topic using Sauce Demo.
 | 29 | A complete framework | Combine tests, pages, fixtures, data, reports, and CI |
 | 30 | What's new and a cheat sheet | Review recent features and share a reusable reference |
 
+## Day 7: Hooks, Tags and Annotations
+
+The current implementation demonstrates the Day 7 topic against [Sauce Demo](https://www.saucedemo.com/).
+
+- `test.beforeAll()` runs once before a test group.
+- `test.beforeEach()` runs before every test.
+- `test.afterEach()` runs after every test.
+- `test.afterAll()` runs once after a test group.
+- `@smoke` marks fast, important checks.
+- `@slow` marks a longer test workflow.
+- `test.skip()` skips a test.
+- `test.fixme()` marks known unfinished or broken work.
+- `test.fail()` marks an intentionally failing assertion.
+- Custom annotations add issue information to reports.
+
 ## Project structure
 
 ```text
@@ -164,17 +150,29 @@ npm run test:not-smoke
 npm run test:report
 ```
 
-Run directly through the Playwright CLI:
+## Run tests in headed or headless mode
+
+| Example | Headed command | Headless command |
+|---|---|---|
+| Hooks | `npm run test:hooks:headed` | `npm run test:hooks:headless` |
+| Tags | `npm run test:tags:headed` | `npm run test:tags:headless` |
+| Annotations | `npm run test:annotations:headed` | `npm run test:annotations:headless` |
+| Organized tests | `npm run test:organize:headed` | `npm run test:organize:headless` |
+
+Direct Playwright commands:
 
 ```powershell
-npx playwright test
-npx playwright test --grep @smoke
-npx playwright test --grep-invert @slow
-npx playwright test --project=chromium
-npx playwright test --ui
+npx playwright test tests/hooks.spec.js --headed --project=chromium
+npx playwright test tests/hooks.spec.js --project=chromium
+npx playwright test tests/tags.spec.js --headed --project=chromium
+npx playwright test tests/tags.spec.js --project=chromium
+npx playwright test tests/annotations.spec.js --headed --project=chromium
+npx playwright test tests/annotations.spec.js --project=chromium
+npx playwright test tests/organize.spec.js --headed --project=chromium
+npx playwright test tests/organize.spec.js --project=chromium
 ```
 
-## Headless and headed mode
+Headed mode can also be controlled with the environment variable:
 
 ```powershell
 $env:HEADED="false"
@@ -184,11 +182,21 @@ $env:HEADED="true"
 npm test
 ```
 
-Remove the environment variable:
+Remove the environment variable after the session:
 
 ```powershell
 Remove-Item Env:HEADED
 ```
+
+## Browser navigation
+
+Every test navigates explicitly to Sauce Demo in the spec file:
+
+```javascript
+await page.goto('https://www.saucedemo.com/');
+```
+
+The application URL is not placed in `baseURL`, as each learning example is easier to understand when the target is visible in the test itself.
 
 ## Reports
 
@@ -209,7 +217,7 @@ npm run test:report
 
 ## Series format
 
-Each post follows a consistent structure:
+Each post follows a consistent learning structure:
 
 1. Explain the tester's problem.
 2. Show how Playwright solves it.
@@ -219,7 +227,7 @@ Each post follows a consistent structure:
 6. Share a repeatable mindset and key takeaways.
 7. Use one clear visual.
 
-The series is written for manual testers moving into automation, junior QA engineers, and developers who want to build stable browser tests. Code stays small enough to understand and complete enough to run.
+The series is written for manual testers moving into automation, junior QA engineers, and developers who want to build stable browser tests.
 
 ## Learning mindset
 
