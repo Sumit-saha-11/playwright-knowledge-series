@@ -2,8 +2,17 @@ import { test, expect } from '@playwright/test';
 
 /*
  * HOW TO RUN THIS FILE
+ * ------------------------------------------------------------
  * Headless: npx playwright test tests/annotations.spec.js --project=chromium
  * Headed:   npx playwright test tests/annotations.spec.js --headed --project=chromium
+ * NPM:      npm run test:annotations
+ *
+ * This file teaches Playwright annotations while using Sauce Demo:
+ * - test.skip(): this test is intentionally skipped.
+ * - test.fixme(): this test is known to need work and does not run.
+ * - test.fail(): the assertion is intentionally expected to fail.
+ * - test.slow(): triple the normal timeout for this test.
+ * - annotation: custom issue or report information.
  */
 
 async function openApp(page) {
@@ -35,7 +44,7 @@ test('slow: triple timeout example', async ({ page }) => {
 test('links a bug in the HTML report', {
   annotation: {
     type: 'issue',
-    description: 'https://github.com/sumit-saha-11',
+    description: 'https://www.saucedemo.com/inventory.html',
   },
 }, async ({ page }) => {
   await openApp(page);
