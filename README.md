@@ -1,249 +1,99 @@
-# Playwright 0 to Expert
+# Playwright 0 to Expert - 30-Day Learning Series
 
-![Playwright](https://img.shields.io/badge/Playwright-1.66-45ba4b?logo=playwright&logoColor=white)
-![JavaScript](https://img.shields.io/badge/Language-JavaScript-f7df1e?logo=javascript&logoColor=black)
-![Practice](https://img.shields.io/badge/Practice-Sauce%20Demo-red)
-
-A 30-day Playwright knowledge series by **Sumit Saha**. This repository helps testers move from manual testing to practical Playwright automation through short, runnable JavaScript examples.
+A 30-day LinkedIn learning series by **Sumit Saha** for manual testers and QA engineers who want to learn Playwright automation with JavaScript.
 
 ## Purpose
 
-The goal of this series is to help more people learn Playwright with confidence.
+This repository explains how to learn Playwright from beginner to expert through small, practical, beginner-friendly lessons. Each day has:
 
-- Explain automation in simple language for manual testers and junior QA engineers
-- Turn each Playwright concept into one small, runnable example
-- Teach locators, waits, assertions, hooks, fixtures, reports, debugging, CI/CD, and AI-assisted testing
-- Help learners build a complete, maintainable browser automation framework
-- Demonstrate how to verify real behavior and create useful test evidence
-- Encourage learners to run, change, break, and improve every example
+- A clear problem statement
+- A simple Playwright solution
+- The tools or packages needed
+- Plain-language explanations of new terms
+- Exact commands to begin
+- A small hands-on example
+- Key takeaways
+- One clear visual
 
-Each topic follows the same learning pattern: explain the problem, show how Playwright solves it, define unfamiliar terms, list requirements, provide exact commands, use a small hands-on example, and share key takeaways.
+## What the series will teach
 
-## 30-day roadmap
+### Days 1 to 3: Basics
 
-### Phase 1: Basics
+1. Manual testing to automation - why and what to automate
+2. Playwright setup - Node.js, VS Code, Chrome, installation, and project structure
+3. Your first test - write, run, inspect, and intentionally break a Playwright test
 
-| Day | Topic | Goal |
-|---|---|---|
-| 1 | Manual to automation | Understand why and what to automate |
-| 2 | Set up Playwright | Install Node.js, VS Code, Playwright, and Chrome |
-| 3 | Your first test | Write, run, and intentionally debug a test |
+### Days 4 to 10: Core skills
 
-### Phase 2: Core skills
+4. Locators
+5. Actions, auto-waiting, and timeouts
+6. Assertions
+7. Hooks, tags, and annotations
+8. Test steps and attachments
+9. Fixtures
+10. Page Object Model
 
-| Day | Topic | Goal |
-|---|---|---|
-| 4 | Locators | Learn role, label, text, test ID, CSS, XPath, strict mode, and filtering |
-| 5 | Actions and waits | Click, fill, check, select, hover, press, auto-wait, and timeout |
-| 6 | Assertions | Use visible, text, URL, count, soft, polling, and custom assertions |
-| 7 | Hooks, tags and annotations | Group setup and run selected tests |
-| 8 | Steps and attachments | Add named steps and report evidence |
-| 9 | Fixtures | Reuse setup, teardown, and ready-made test dependencies |
-| 10 | Page Object Model | Move locators and actions into maintainable page classes |
+### Days 11 to 16: Building a framework
 
-### Phase 3: Build a framework
+11. Data-driven tests and environments
+12. Configuration, dependencies, and global setup
+13. Reporters and merged reports
+14. Flaky tests and retries
+15. CLI flags and suite organization
+16. Browser contexts and multi-user tests
 
-| Day | Topic | Goal |
-|---|---|---|
-| 11 | Data and environments | Drive tests with data and environment variables |
-| 12 | Config and setup | Configure projects, dependencies, servers, and global setup |
-| 13 | Reporters | Generate HTML, JSON, JUnit, blob, Allure, and CI reports |
-| 14 | Flaky tests and retries | Identify failure causes and use retries responsibly |
-| 15 | CLI and suite organization | Run failed, changed, smoke, and regression tests |
-| 16 | Browser contexts and users | Isolate users and test multi-user workflows |
+### Days 17 to 18: Debugging and evidence
 
-### Phase 4: Debug and evidence
+17. Codegen, UI mode, and Inspector
+18. Trace viewer, screenshots, and video
 
-| Day | Topic | Goal |
-|---|---|---|
-| 17 | Codegen, UI mode and Inspector | Record, clean, inspect, and debug tests |
-| 18 | Traces, screenshots and video | Replay failures and attach proof |
+### Days 19 to 25: Real-world scenarios
 
-### Phase 5: Real-world scenarios
+19. API testing
+20. Network and WebSocket mocking
+21. Login once, roles, and passkeys
+22. Parallel runs, sharding, and locks
+23. Visual and accessibility testing
+24. Tabs, iframes, Shadow DOM, files, and dialogs
+25. Time, location, and mobile emulation
 
-| Day | Topic | Goal |
-|---|---|---|
-| 19 | API testing | Use request fixtures for setup and API assertions |
-| 20 | Network and WebSocket mocking | Control responses, errors, HAR, and live connections |
-| 21 | Login once, roles and passkeys | Reuse storage state and test secure login flows |
-| 22 | Parallel runs, sharding and locks | Scale and synchronize test suites |
-| 23 | Visual and accessibility testing | Compare snapshots and inspect accessibility |
-| 24 | Tabs, iframes, Shadow DOM and dialogs | Handle nested pages and browser interactions |
-| 25 | Time, location and mobile emulation | Test clock, locale, geolocation, and device profiles |
+### Days 26 to 30: Expert and AI
 
-### Phase 6: Expert and AI
+26. CI/CD with GitHub Actions and Docker
+27. Playwright MCP and Test Agents
+28. Beyond web testing
+29. A complete automation framework
+30. New features and a Playwright cheat sheet
 
-| Day | Topic | Goal |
-|---|---|---|
-| 26 | CI/CD and Docker | Run browser tests on every change |
-| 27 | MCP and Test Agents | Use AI for browser planning, generation, and healing |
-| 28 | Beyond web testing | Understand library, Electron, Android, component, and Appium options |
-| 29 | A complete framework | Combine tests, pages, fixtures, data, reports, and CI |
-| 30 | What's new and a cheat sheet | Review recent features and share a reusable reference |
+## Who this series is for
 
-## Day 7: Hooks, Tags and Annotations
-
-The current implementation demonstrates the Day 7 topic against [Sauce Demo](https://www.saucedemo.com/).
-
-- `test.beforeAll()` runs once before a test group.
-- `test.beforeEach()` runs before every test.
-- `test.afterEach()` runs after every test.
-- `test.afterAll()` runs once after a test group.
-- `@smoke` marks fast, important checks.
-- `@slow` marks a longer test workflow.
-- `test.skip()` skips a test.
-- `test.fixme()` marks known unfinished or broken work.
-- `test.fail()` marks an intentionally failing assertion.
-- Custom annotations add issue information to reports.
-
-## Project structure
-
-```text
-Day 7/
-|-- .gitignore
-|-- package.json
-|-- package-lock.json
-|-- playwright.config.js
-|-- README.md
-`-- tests/
-    |-- hooks.spec.js
-    |-- tags.spec.js
-    |-- annotations.spec.js
-    `-- organize.spec.js
-```
-
-## Sauce Demo setup
-
-The examples use the standard public Sauce Demo account:
-
-| Field | Value |
-|---|---|
-| Username | `standard_user` |
-| Password | `secret_sauce` |
-
-The automated flows cover login, inventory, cart, and checkout.
-
-## Requirements
-
-- Node.js 18 or newer
-- npm
-- Google Chrome
-- Internet access to [Sauce Demo](https://www.saucedemo.com/)
-
-## Installation
-
-```powershell
-npm install
-npx playwright install chrome
-```
-
-## Run the tests
-
-```powershell
-npm test
-npm run test:hooks
-npm run test:tags
-npm run test:annotations
-npm run test:smoke
-npm run test:slow
-npm run test:not-smoke
-npm run test:report
-```
-
-## Run tests in headed or headless mode
-
-| Example | Headed command | Headless command |
-|---|---|---|
-| Hooks | `npm run test:hooks:headed` | `npm run test:hooks:headless` |
-| Tags | `npm run test:tags:headed` | `npm run test:tags:headless` |
-| Annotations | `npm run test:annotations:headed` | `npm run test:annotations:headless` |
-| Organized tests | `npm run test:organize:headed` | `npm run test:organize:headless` |
-
-Direct Playwright commands:
-
-```powershell
-npx playwright test tests/hooks.spec.js --headed --project=chromium
-npx playwright test tests/hooks.spec.js --project=chromium
-npx playwright test tests/tags.spec.js --headed --project=chromium
-npx playwright test tests/tags.spec.js --project=chromium
-npx playwright test tests/annotations.spec.js --headed --project=chromium
-npx playwright test tests/annotations.spec.js --project=chromium
-npx playwright test tests/organize.spec.js --headed --project=chromium
-npx playwright test tests/organize.spec.js --project=chromium
-```
-
-Headed mode can also be controlled with the environment variable:
-
-```powershell
-$env:HEADED="false"
-npm test
-
-$env:HEADED="true"
-npm test
-```
-
-Remove the environment variable after the session:
-
-```powershell
-Remove-Item Env:HEADED
-```
-
-## Browser navigation
-
-Every test navigates explicitly to Sauce Demo in the spec file:
-
-```javascript
-await page.goto('https://www.saucedemo.com/');
-```
-
-The application URL is not placed in `baseURL`, as each learning example is easier to understand when the target is visible in the test itself.
-
-## Reports
-
-| Report | Location |
-|---|---|
-| HTML | `playwright-report/index.html` |
-| JSON | `reports/playwright-results.json` |
-| JUnit | `reports/playwright-results.xml` |
-| Blob | `reports/blob-report/` |
-| Allure | `reports/allure-results/` |
-| Test evidence | `test-results/` |
-
-Open the HTML report:
-
-```powershell
-npm run test:report
-```
-
-## Series format
-
-Each post follows a consistent learning structure:
-
-1. Explain the tester's problem.
-2. Show how Playwright solves it.
-3. List required tools or packages.
-4. Define unfamiliar terms in plain language.
-5. Provide exact commands and a small example.
-6. Share a repeatable mindset and key takeaways.
-7. Use one clear visual.
-
-The series is written for manual testers moving into automation, junior QA engineers, and developers who want to build stable browser tests.
+- Manual testers moving into automation
+- Beginners learning Playwright for the first time
+- QA engineers who want practical examples
+- Developers who want stable browser tests
+- Learners who want to understand not only the code, but also the reason behind it
 
 ## Learning mindset
 
-- Learn one concept at a time.
+- Learn one topic at a time.
 - Run every example yourself.
-- Change locators and values.
-- Break one test on purpose.
-- Read the report and trace.
+- Change the locators and values.
+- Break a test on purpose and read the failure.
+- Use reports and traces as evidence.
 - Prefer user-visible locators.
-- Do not add sleeps when Playwright can wait.
+- Do not add fixed sleeps when Playwright can wait.
 - Keep tests independent and repeatable.
-- AI and generated code are drafts: review every line.
+- Review every line that AI or a recorder generates.
+
+## Example branches
+
+Automation code is kept in topic branches instead of `main`. For example:
+
+- [`hooks-tags-annotations`](https://github.com/Sumit-saha-11/playwright-knowledge-series/tree/hooks-tags-annotations)
 
 ## Author
 
-Created and maintained by **Sumit Saha**.
+**Sumit Saha**
 
 - LinkedIn: [linkedin.com/in/sumit-saha11](https://www.linkedin.com/in/sumit-saha11)
 - GitHub: [github.com/sumit-saha-11](https://github.com/sumit-saha-11)
