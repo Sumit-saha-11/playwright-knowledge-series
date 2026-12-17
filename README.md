@@ -111,7 +111,7 @@ Days 1 to 3 have already been posted.
 
 ## Current Day 7 Repository Example
 
-This repository currently contains the **Hooks, Tags and Annotations** examples for Day 7.
+This repository contains the **Hooks, Tags and Annotations** examples for Day 7.
 
 The example project includes:
 
@@ -166,21 +166,6 @@ npm run test:annotations
 npm run test:report
 ```
 
-### Project structure
-
-```text
-playwright-knowledge-series/
-|-- .gitignore
-|-- package.json
-|-- package-lock.json
-|-- playwright.config.js
-|-- README.md
-`-- tests/
-    |-- hooks.spec.js
-    |-- tags.spec.js
-    `-- annotations.spec.js
-```
-
 ## Report locations
 
 - HTML: `playwright-report/index.html`
@@ -188,7 +173,6 @@ playwright-knowledge-series/
 - JUnit: `reports/playwright-results.xml`
 - Blob: `reports/blob-report/`
 - Allure: `reports/allure-results/`
-- Test artifacts: `test-results/`
 
 ## Author and community
 
