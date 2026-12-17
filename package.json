@@ -6,9 +6,9 @@
   "scripts": {
     "test": "playwright test",
     "test:hooks": "playwright test tests/hooks.spec.js",
+    "test:tags": "playwright test tests/tags.spec.js",
     "test:hooks:headed": "playwright test tests/hooks.spec.js --headed --project=chromium",
     "test:hooks:headless": "playwright test tests/hooks.spec.js --project=chromium",
-    "test:tags": "playwright test tests/tags.spec.js",
     "test:tags:headed": "playwright test tests/tags.spec.js --headed --project=chromium",
     "test:tags:headless": "playwright test tests/tags.spec.js --project=chromium",
     "test:smoke": "playwright test --grep @smoke",

@@ -1,12 +1,7 @@
 import { test, expect } from '@playwright/test';
 
-/*
- * HOW TO RUN THIS FILE
- * Headless: npx playwright test tests/tags.spec.js --project=chromium
- * Headed:   npx playwright test tests/tags.spec.js --headed --project=chromium
- * Smoke:    npx playwright test tests/tags.spec.js --grep @smoke --headed
- * Slow:     npx playwright test tests/tags.spec.js --grep @slow --headed
- */
+/* HOW TO RUN: npx playwright test tests/tags.spec.js --project=chromium */
+/* Headed: npx playwright test tests/tags.spec.js --headed --project=chromium */
 
 async function openApp(page) {
   await page.goto('https://www.saucedemo.com/');
