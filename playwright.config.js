@@ -3,7 +3,6 @@ import { defineConfig } from '@playwright/test';
 
 const headedMode = process.env.HEADED?.toLowerCase();
 const headless = headedMode === 'false';
-const baseURL = process.env.BASE_URL || 'https://www.saucedemo.com/';
 
 export default defineConfig({
   testDir: './tests',
@@ -25,7 +24,6 @@ export default defineConfig({
     headless,
     viewport: null,
     launchOptions: { args: ['--start-maximized'] },
-    baseURL,
     ignoreHTTPSErrors: true,
     trace: 'on',
   },
