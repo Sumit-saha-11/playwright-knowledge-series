@@ -1,27 +1,21 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Todo list', () => {
+test.describe('Sauce Demo organized tests', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('https://demo.playwright.dev/todomvc');
+    await page.goto('/');
+    await page.getByPlaceholder('Username').fill('standard_user');
+    await page.getByPlaceholder('Password').fill('secret_sauce');
+    await page.getByRole('button', { name: 'Login' }).click();
   });
 
-  test('add a todo', { tag: '@smoke' }, async ({ page }) => {
-    await page.getByRole('textbox').fill('Buy milk');
-    await page.getByRole('textbox').press('Enter');
-
-    await expect(page.getByText('Buy milk')).toBeVisible();
+  test('shows inventory', { tag: '@smoke' }, async ({ page }) => {
+    await expect(page).toHaveURL(/inventory\.html/);
+    await expect(page.getByText('Products', { exact: true })).toBeVisible();
   });
 
-  test('add two todos', { tag: '@smoke' }, async ({ page }) => {
-    await page.getByRole('textbox').fill('Buy milk');
-    await page.getByRole('textbox').press('Enter');
-    await page.getByRole('textbox').fill('Pay bills');
-    await page.getByRole('textbox').press('Enter');
-
-    await expect(page.getByTestId('todo-title')).toHaveCount(2);
-  });
-
-  test('check page title', async ({ page }) => {
-    await expect(page).toHaveTitle(/TodoMVC/);
+  test('adds two products', { tag: '@smoke' }, async ({ page }) => {
+    await page.getByRole('button', { name: 'Add to cart' }).first().click();
+    await page.getByRole('button', { name: 'Add to cart' }).nth(1).click();
+    await expect(page.locator('.shopping_cart_badge')).toHaveText('2');
   });
 });
