@@ -6,7 +6,7 @@ test.describe('Sauce Demo hooks', () => {
   });
 
   test.beforeEach(async ({ page }) => {
-    await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await page.goto('https://www.saucedemo.com/', { waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.getByPlaceholder('Username').fill('standard_user');
     await page.getByPlaceholder('Password').fill('secret_sauce');
     await page.getByRole('button', { name: 'Login' }).click();

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Sauce Demo organized tests', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto('https://www.saucedemo.com/');
     await page.getByPlaceholder('Username').fill('standard_user');
     await page.getByPlaceholder('Password').fill('secret_sauce');
     await page.getByRole('button', { name: 'Login' }).click();
@@ -14,7 +14,7 @@ test.describe('Sauce Demo organized tests', () => {
   });
 
   test('adds two products', { tag: '@smoke' }, async ({ page }) => {
-    await page.getByRole('button', { name: 'Add to cart' }).nth(0).click();
+    await page.getByRole('button', { name: 'Add to cart' }).first().click();
     await page.getByRole('button', { name: 'Add to cart' }).nth(1).click();
     await expect(page.locator('.shopping_cart_badge')).toHaveText('2');
   });
