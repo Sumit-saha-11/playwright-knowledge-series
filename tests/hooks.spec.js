@@ -1,25 +1,24 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Sauce Demo hooks', () => {
-  test.beforeAll(() => {
-    console.log('beforeAll: run once before this group');
-  });
+/*
+ * HOW TO RUN THIS FILE
+ * Headless: npx playwright test tests/hooks.spec.js --project=chromium
+ * Headed:   npx playwright test tests/hooks.spec.js --headed --project=chromium
+ */
 
+test.describe('Sauce Demo hooks', () => {
+  test.beforeAll(() => console.log('beforeAll: run once before this group'));
   test.beforeEach(async ({ page }) => {
     await page.goto('https://www.saucedemo.com/', { waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.getByPlaceholder('Username').fill('standard_user');
     await page.getByPlaceholder('Password').fill('secret_sauce');
     await page.getByRole('button', { name: 'Login' }).click();
   });
-
   test.afterEach(async ({ page }) => {
     await expect(page).toHaveURL(/.+/);
     console.log('afterEach: cleanup for the completed test');
   });
-
-  test.afterAll(() => {
-    console.log('afterAll: run once after this group');
-  });
+  test.afterAll(() => console.log('afterAll: run once after this group'));
 
   test('shows the inventory after login', async ({ page }) => {
     await expect(page).toHaveURL(/inventory\.html/);

@@ -2,7 +2,7 @@
 import { defineConfig } from '@playwright/test';
 
 const headedMode = process.env.HEADED?.toLowerCase();
-const headless = headedMode === 'false';
+const headless = headedMode !== 'true';
 
 export default defineConfig({
   testDir: './tests',
