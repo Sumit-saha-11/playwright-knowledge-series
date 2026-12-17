@@ -1,7 +1,17 @@
 import { test, expect } from '@playwright/test';
 
-/* HOW TO RUN: npx playwright test tests/tags.spec.js --project=chromium */
-/* Headed: npx playwright test tests/tags.spec.js --headed --project=chromium */
+/*
+ * HOW TO RUN THIS FILE
+ * ------------------------------------------------------------
+ * Headless, all tags: npx playwright test tests/tags.spec.js --project=chromium
+ * Headed, all tags:   npx playwright test tests/tags.spec.js --headed --project=chromium
+ * Smoke only:         npx playwright test tests/tags.spec.js --grep @smoke --headed
+ * Slow only:          npx playwright test tests/tags.spec.js --grep @slow --headed
+ * Everything but slow:npx playwright test tests/tags.spec.js --grep-invert @slow --headed
+ *
+ * Tags select tests. @smoke is for fast important checks. @slow identifies
+ * a longer workflow and test.slow() gives that test extra timeout.
+ */
 
 async function openApp(page) {
   await page.goto('https://www.saucedemo.com/');
