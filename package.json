@@ -1,0 +1,23 @@
+{
+  "name": "day-7",
+  "version": "1.0.0",
+  "description": "A beginner-friendly Playwright Test learning project using Sauce Demo.",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:hooks": "playwright test tests/hooks.spec.js",
+    "test:tags": "playwright test tests/tags.spec.js",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:slow": "playwright test --grep @slow",
+    "test:not-smoke": "playwright test --grep-invert @smoke",
+    "test:annotations": "playwright test tests/annotations.spec.js",
+    "test:report": "playwright show-report",
+    "playwright:install": "playwright install chrome"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "allure-playwright": "^3.16.0"
+  }
+}
