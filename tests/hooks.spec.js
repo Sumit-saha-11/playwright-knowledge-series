@@ -1,5 +1,13 @@
 import { test, expect } from '@playwright/test';
 
+/*
+ * HOW TO RUN THIS FILE
+ * ------------------------------------------------------------
+ * Headless: npx playwright test tests/hooks.spec.js --project=chromium
+ * Headed:   npx playwright test tests/hooks.spec.js --headed --project=chromium
+ * NPM:      npm run test:hooks
+ */
+
 test.describe('Sauce Demo hooks', () => {
   test.beforeAll(() => {
     console.log('beforeAll: run once before this group');

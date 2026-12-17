@@ -1,5 +1,15 @@
 import { test, expect } from '@playwright/test';
 
+/*
+ * HOW TO RUN THIS FILE
+ * ------------------------------------------------------------
+ * Headless, all tags: npx playwright test tests/tags.spec.js --project=chromium
+ * Headed, all tags:   npx playwright test tests/tags.spec.js --headed --project=chromium
+ * Smoke only:         npx playwright test tests/tags.spec.js --grep @smoke --headed
+ * Slow only:          npx playwright test tests/tags.spec.js --grep @slow --headed
+ * Everything but slow:npx playwright test tests/tags.spec.js --grep-invert @slow --headed
+ */
+
 async function openApp(page) {
   await page.goto('https://www.saucedemo.com/');
   await page.getByPlaceholder('Username').fill('standard_user');

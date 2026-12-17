@@ -1,5 +1,13 @@
 import { test, expect } from '@playwright/test';
 
+/*
+ * HOW TO RUN THIS FILE
+ * ------------------------------------------------------------
+ * Headless: npx playwright test tests/annotations.spec.js --project=chromium
+ * Headed:   npx playwright test tests/annotations.spec.js --headed --project=chromium
+ * NPM:      npm run test:annotations
+ */
+
 async function openApp(page) {
   await page.goto('https://www.saucedemo.com/');
   await page.getByPlaceholder('Username').fill('standard_user');
@@ -32,8 +40,3 @@ test('links a bug in the HTML report', {
   await openApp(page);
   await expect(page).toHaveURL(/inventory\.html/);
 });
-
-// test.only('only: runs a single test', async ({ page }) => {
-//   await openApp(page);
-//   await expect(page).toHaveURL(/inventory\.html/);
-// });
