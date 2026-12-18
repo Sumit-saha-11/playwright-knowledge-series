@@ -1,7 +1,15 @@
 import { test, expect } from '@playwright/test';
 
-/* Headless: npx playwright test tests/organize.spec.js --project=chromium */
-/* Headed: npx playwright test tests/organize.spec.js --headed --project=chromium */
+/*
+ * HOW TO RUN THIS FILE
+ * ------------------------------------------------------------
+ * Headless: npx playwright test tests/organize.spec.js --project=chromium
+ * Headed:   npx playwright test tests/organize.spec.js --headed --project=chromium
+ * Smoke only: npx playwright test tests/organize.spec.js --grep @smoke --headed
+ *
+ * This file shows how test.describe and test.beforeEach organize reusable
+ * login setup, while tags identify which tests belong to the smoke suite.
+ */
 
 test.describe('Sauce Demo organized tests', () => {
   test.beforeEach(async ({ page }) => {
@@ -10,13 +18,18 @@ test.describe('Sauce Demo organized tests', () => {
     await page.getByPlaceholder('Password').fill('secret_sauce');
     await page.getByRole('button', { name: 'Login' }).click();
   });
-  test('shows inventory', { tag: '@smoke' }, async ({ page }) => {
+
+  test('login opens the products page', { tag: '@smoke' }, async ({ page }) => {
     await expect(page).toHaveURL(/inventory\.html/);
     await expect(page.getByText('Products', { exact: true })).toBeVisible();
   });
-  test('adds two products', { tag: '@smoke' }, async ({ page }) => {
+
+  test('six products are shown', { tag: '@smoke' }, async ({ page }) => {
+    await expect(page.locator('.inventory_item')).toHaveCount(6);
+  });
+
+  test('adds a product to the cart', { tag: '@smoke' }, async ({ page }) => {
     await page.getByRole('button', { name: 'Add to cart' }).first().click();
-    await page.getByRole('button', { name: 'Add to cart' }).nth(1).click();
-    await expect(page.locator('.shopping_cart_badge')).toHaveText('2');
+    await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
   });
 });

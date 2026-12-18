@@ -7,10 +7,7 @@ import { test, expect } from '@playwright/test';
  * Headed, all tags:   npx playwright test tests/tags.spec.js --headed --project=chromium
  * Smoke only:         npx playwright test tests/tags.spec.js --grep @smoke --headed
  * Slow only:          npx playwright test tests/tags.spec.js --grep @slow --headed
- * Everything but slow:npx playwright test tests/tags.spec.js --grep-invert @slow --headed
- *
- * Tags select tests. @smoke is for fast important checks. @slow identifies
- * a longer workflow and test.slow() gives that test extra timeout.
+ * Shop only:          npx playwright test tests/tags.spec.js --grep @shop --headed
  */
 
 async function openApp(page) {
@@ -26,13 +23,34 @@ test('smoke: opens the inventory page', { tag: '@smoke' }, async ({ page }) => {
   await expect(page.getByText('Products', { exact: true })).toBeVisible();
 });
 
-test('smoke: adds a product', { tag: '@smoke' }, async ({ page }) => {
+test('six products are shown', { tag: '@smoke' }, async ({ page }) => {
+  await openApp(page);
+  await expect(page.locator('.inventory_item')).toHaveCount(6);
+});
+
+test('locked out user sees an error', { tag: '@smoke' }, async ({ page }) => {
+  await page.goto('https://www.saucedemo.com/');
+  await page.getByPlaceholder('Username').fill('locked_out_user');
+  await page.getByPlaceholder('Password').fill('secret_sauce');
+  await page.getByRole('button', { name: 'Login' }).click();
+  await expect(page.getByText('Epic sadface: Sorry, this user has been locked out.')).toBeVisible();
+});
+
+test('add a product to the cart', async ({ page }) => {
   await openApp(page);
   await page.getByRole('button', { name: 'Add to cart' }).first().click();
   await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
 });
 
-test('slow: completes checkout', { tag: '@slow' }, async ({ page }) => {
+test('remove from the cart', { tag: '@shop' }, async ({ page }) => {
+  await openApp(page);
+  await page.getByRole('button', { name: 'Add to cart' }).first().click();
+  await page.locator('.shopping_cart_link').click();
+  await page.getByRole('button', { name: 'Remove' }).click();
+  await expect(page.locator('.cart_item')).toHaveCount(0);
+});
+
+test('full checkout', { tag: ['@shop', '@slow'] }, async ({ page }) => {
   test.slow();
   await openApp(page);
   await page.getByRole('button', { name: 'Add to cart' }).first().click();
