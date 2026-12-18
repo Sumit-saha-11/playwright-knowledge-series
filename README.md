@@ -1,22 +1,20 @@
 # Playwright Knowledge Series - Day 7
 
-This branch contains the latest Day 7 automation examples for **Hooks, Tags and Annotations** in the 30-day Playwright 0 to Expert LinkedIn series.
-
-The main branch contains the complete 30-day series overview and repository purpose. This branch focuses on one runnable topic using Sauce Demo.
+This branch contains the Day 7 Playwright examples for **Hooks, Tags and Annotations** using [Sauce Demo](https://www.saucedemo.com/).
 
 ## Purpose
 
-The examples help manual testers and QA engineers learn Playwright step by step. Each test uses simple JavaScript, clear locators, and an intentionally small learning scope.
+The examples help manual testers and QA engineers learn Playwright with small, runnable JavaScript tests.
 
 ## Sauce Demo setup
 
-The URL is configured once in `playwright.config.js`:
+The test files navigate directly to Sauce Demo:
 
 ```javascript
-const baseURL = process.env.BASE_URL || 'https://www.saucedemo.com/';
+await page.goto('https://www.saucedemo.com/');
 ```
 
-All tests navigate with `page.goto('/')`. The standard credentials are:
+Use these credentials:
 
 - Username: `standard_user`
 - Password: `secret_sauce`
@@ -25,34 +23,38 @@ All tests navigate with `page.goto('/')`. The standard credentials are:
 
 ### Hooks
 
-- `test.beforeAll()` runs once before the describe group.
+- `test.beforeAll()` runs once before a test group.
 - `test.beforeEach()` runs before every test.
 - `test.afterEach()` runs after every test.
-- `test.afterAll()` runs once after the describe group.
+- `test.afterAll()` runs once after a test group.
+- `test.describe()` groups related tests.
 
 ### Tags
 
 - `@smoke` marks important fast checks.
-- `@slow` marks the checkout workflow.
-- `test.slow()` triples the timeout.
-- `--grep @smoke` runs smoke tests.
-- `--grep-invert @smoke` excludes smoke tests.
+- `@shop` marks shopping and cart checks.
+- `@slow` marks longer workflows.
+- `test.slow()` triples the timeout for a test.
+- `--grep @smoke` runs matching tests.
+- `--grep-invert @slow` runs tests without the `@slow` tag.
 
 ### Annotations
 
 - `test.skip()` skips a test.
-- `test.fixme()` marks known unfinished work.
+- `test.fixme()` marks unfinished known work.
 - `test.fail()` marks an intentionally failing assertion.
-- `test.slow()` provides extra time.
-- Custom annotations add report information.
+- `test.slow()` provides extra timeout.
+- Custom annotations add information to the HTML report.
+- `test.only()` should remain commented out before commit.
 
 ## Project structure
 
 ```text
-Day 7/
-|-- playwright.config.js
+hooks-tags-annotations/
+|-- .gitignore
 |-- package.json
 |-- package-lock.json
+|-- playwright.config.js
 |-- README.md
 `-- tests/
     |-- hooks.spec.js
@@ -68,17 +70,30 @@ npm install
 npx playwright install chrome
 ```
 
-## Run tests
+## Run the tests
 
 ```powershell
 npm test
 npm run test:hooks
 npm run test:tags
 npm run test:annotations
+npm run test:organize:headless
+npm run test:organize:headed
 npm run test:smoke
 npm run test:slow
 npm run test:not-smoke
 npm run test:report
+```
+
+Direct Playwright commands:
+
+```powershell
+npx playwright test tests/hooks.spec.js --project=chromium
+npx playwright test tests/tags.spec.js --project=chromium
+npx playwright test tests/annotations.spec.js --headed --project=chromium
+npx playwright test tests/organize.spec.js --project=chromium
+npx playwright test organize --grep @smoke --project=chromium
+npx playwright test tags --grep @slow --project=chromium
 ```
 
 ## Reports
@@ -92,5 +107,5 @@ npm run test:report
 
 ## Author
 
-- LinkedIn: [linkedin.com/in/sumit-saha11](https://www.linkedin.com/in/sumit-saha11)
-- GitHub: [github.com/sumit-saha-11](https://github.com/sumit-saha-11)
+- LinkedIn: https://www.linkedin.com/in/sumit-saha11
+- GitHub: https://github.com/sumit-saha-11
