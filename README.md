@@ -90,6 +90,7 @@ This repository explains how to learn Playwright from beginner to expert through
 Automation code is kept in topic branches instead of `main`. For example:
 
 - [`hooks-tags-annotations`](https://github.com/Sumit-saha-11/playwright-knowledge-series/tree/hooks-tags-annotations)
+- [`day-8-test-steps-attachments`](https://github.com/Sumit-saha-11/playwright-knowledge-series/tree/day-8-test-steps-attachments)
 
 ## Author
 
