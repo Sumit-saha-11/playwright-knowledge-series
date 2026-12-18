@@ -1,45 +1,122 @@
-# Day 8 - Test Steps and Attachments
+# Playwright Knowledge Series - Day 8
 
-Create readable report steps with `test.step()` and add evidence with `testInfo.attach()`.
-This lesson uses Sauce Demo: `https://www.saucedemo.com/`
+This branch contains the Day 8 automation examples for **Test Steps and Attachments** in the 30-day Playwright 0 to Expert LinkedIn series.
 
-Login: `standard_user`  
-Password: `secret_sauce`
+The main branch contains the complete 30-day series overview and repository purpose. This branch focuses on one runnable topic using Sauce Demo.
 
-## Setup
+## Purpose
 
-```bash
+The examples help beginners create readable Playwright reports and add useful evidence to test results. Each test uses simple JavaScript, clear locators, and a small learning scope.
+
+## Sauce Demo setup
+
+Use the Sauce Demo practice app at `https://www.saucedemo.com/`.
+
+The standard credentials are:
+
+- Username: `standard_user`
+- Password: `secret_sauce`
+
+The supplied `playwright.config.js` runs the Chromium project using Chrome, opens the browser maximized, retries failed tests once, captures traces, and writes the HTML, JSON, JUnit, blob, and Allure reports.
+
+## Day 8 topics
+
+### Test steps
+
+- `test.step(name, async () => {})` creates a named section in the report.
+- Named steps help testers understand what a test is doing.
+- A nested step belongs inside a parent step.
+- `box: true` marks a nested step clearly when an action inside it fails.
+
+### Attachments
+
+- `testInfo.attach(name, { body, contentType })` adds text or screenshot evidence.
+- PNG screenshots use `contentType: 'image/png'`.
+- Text notes use `body` and `contentType: 'text/plain'`.
+- Local files use `path` and `contentType`.
+
+## Project structure
+
+```text
+Day 8/
+|-- playwright.config.js
+|-- package.json
+|-- package-lock.json
+|-- README.md
+|-- files/
+|   `-- invoice.txt
+`-- tests/
+    |-- steps.spec.js
+    `-- attachments.spec.js
+```
+
+## Installation
+
+```powershell
 npm install
 npx playwright install chrome
 ```
 
-The project uses the supplied `playwright.config.js` exactly.
+## Run tests
 
-## Separated test files
+### Test steps
 
-- `tests/steps.spec.js` demonstrates named and nested steps.
-- `tests/attachments.spec.js` demonstrates screenshots, text, local files, and a visible failure exercise.
-
-## Run commands
-
-```bash
+```powershell
 npm run test:steps:headless
-npm run test:attachments:headless
 npm run test:steps:headed
+```
+
+### Attachments
+
+```powershell
+npm run test:attachments:headless
 npm run test:attachments:headed
-npx playwright show-report
 ```
 
-## Try it
+### Open the HTML report
 
-```bash
+```powershell
+npm run test:show-report
+```
+
+### Direct Playwright commands
+
+```powershell
 npx playwright test tests/steps.spec.js --project=chromium
-npx playwright test tests/attachments.spec.js --project=chromium
+npx playwright test tests/attachments.spec.js --headed --project=chromium
 ```
 
-For a deliberately visible failure, change `Remove` to `Delete` in `tests/attachments.spec.js`.
+## Example cases
 
-## Series overview
+### `steps.spec.js`
 
-- [`main`](https://github.com/Sumit-saha-11/playwright-knowledge-series)
-- [`test-steps-attachments`](https://github.com/Sumit-saha-11/playwright-knowledge-series/tree/test-steps-attachments)
+- Login to Sauce Demo.
+- Add a product to the cart.
+- Open the cart.
+- Complete checkout with a parent step and nested details step.
+
+### `attachments.spec.js`
+
+- Attach a cart-page screenshot.
+- Attach an order text note.
+- Attach a local file.
+- Attach a confirmation-page screenshot.
+- Remove a product and attach an empty-cart screenshot.
+
+## Try the failure example
+
+In `tests/attachments.spec.js`, change the button name from `Remove` to `Delete`. Run the attachment test in headed mode, open the HTML report, and inspect the red failed step.
+
+## Reports
+
+- HTML: `playwright-report/index.html`
+- JSON: `reports/playwright-results.json`
+- JUnit: `reports/playwright-results.xml`
+- Blob: `reports/blob-report/`
+- Allure: `reports/allure-results/`
+- Test evidence: `test-results/`
+
+## Author
+
+- LinkedIn: [linkedin.com/in/sumit-saha11](https://www.linkedin.com/in/sumit-saha11)
+- GitHub: [github.com/sumit-saha-11](https://github.com/sumit-saha-11)
