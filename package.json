@@ -1,0 +1,28 @@
+{
+  "name": "day-12",
+  "version": "1.0.0",
+  "description": "A beginner-friendly Playwright lesson on centralized configuration and global setup.",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:lesson:headless": "playwright test",
+    "test:lesson:headed": "playwright test --headed",
+    "test:lesson:chromium:headless": "playwright test --project=chromium",
+    "test:lesson:chromium:headed": "playwright test --project=chromium --headed",
+    "test:lesson:google-chrome:headless": "playwright test --project=\"Google Chrome\"",
+    "test:lesson:google-chrome:headed": "playwright test --project=\"Google Chrome\" --headed",
+    "test:lesson:firefox:headless": "playwright test --project=firefox",
+    "test:lesson:firefox:headed": "playwright test --project=firefox --headed",
+    "test:lesson:webkit:headless": "playwright test --project=webkit",
+    "test:lesson:webkit:headed": "playwright test --project=webkit --headed",
+    "test:lesson:show-report": "playwright show-report playwright-report/day12",
+    "test:show-report": "playwright show-report",
+    "playwright:install": "playwright install chromium firefox webkit chrome"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "allure-playwright": "^3.16.0"
+  }
+}
