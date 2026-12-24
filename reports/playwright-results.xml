@@ -1,0 +1,32 @@
+<testsuites id="" name="" tests="4" failures="0" skipped="0" errors="0" time="36.771075">
+<testsuite name="reporting.spec.js" timestamp="2026-12-24T13:56:19.442Z" hostname="chromium" tests="4" failures="0" skipped="0" time="68.542" errors="0">
+<testcase name="register page is ready" classname="reporting.spec.js" time="17.501">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\reporting-register-page-is-ready-chromium\trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="email input is shown" classname="reporting.spec.js" time="17.525">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\reporting-email-input-is-shown-chromium\trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="password input is shown" classname="reporting.spec.js" time="17.008">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\reporting-password-input-is-shown-chromium\trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="phone number input accepts practice text" classname="reporting.spec.js" time="16.508">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\reporting-phone-number-input-accepts-practice-text-chromium\trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

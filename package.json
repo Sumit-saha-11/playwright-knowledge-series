@@ -1,0 +1,34 @@
+{
+  "name": "day-13-reporting-and-merged-reports",
+  "version": "1.0.0",
+  "description": "A beginner-friendly Playwright reporting and merged-report lesson.",
+  "private": true,
+  "scripts": {
+    "test:reporting:chromium:headed": "playwright test tests/reporting.spec.js --headed --project=chromium",
+    "test:reporting:chromium:headless": "playwright test tests/reporting.spec.js --project=chromium",
+    "test:reporting:chrome:headed": "playwright test tests/reporting.spec.js --headed --project=\"Google Chrome\"",
+    "test:reporting:chrome:headless": "playwright test tests/reporting.spec.js --project=\"Google Chrome\"",
+    "test:reporting:firefox:headed": "playwright test tests/reporting.spec.js --headed --project=firefox",
+    "test:reporting:firefox:headless": "playwright test tests/reporting.spec.js --project=firefox",
+    "test:reporting:webkit:headed": "playwright test tests/reporting.spec.js --headed --project=webkit",
+    "test:reporting:webkit:headless": "playwright test tests/reporting.spec.js --project=webkit",
+    "test:reporting:headed": "playwright test tests/reporting.spec.js --headed",
+    "test:reporting:headless": "playwright test tests/reporting.spec.js",
+    "test:reporting:custom": "playwright test tests/reporting.spec.js --project=chromium",
+    "report:custom": "powershell -NoProfile -Command \"Start-Process '.\\reports\\custom-report.html'\"",
+    "test:reporting:shard1": "powershell -NoProfile -Command \"Remove-Item blob-report -Recurse -Force -ErrorAction SilentlyContinue; npx playwright test tests/reporting.spec.js --project=chromium --shard=1/2 --reporter=blob; New-Item reports/all-blobs/shard1 -ItemType Directory -Force | Out-Null; Get-ChildItem blob-report/*.zip | Copy-Item -Destination reports/all-blobs/shard1/ -Force\"",
+    "test:reporting:shard2": "powershell -NoProfile -Command \"Remove-Item blob-report -Recurse -Force -ErrorAction SilentlyContinue; npx playwright test tests/reporting.spec.js --project=chromium --shard=2/2 --reporter=blob; New-Item reports/all-blobs/shard2 -ItemType Directory -Force | Out-Null; Get-ChildItem blob-report/*.zip | Copy-Item -Destination reports/all-blobs/shard2/ -Force\"",
+    "test:reporting:merge": "powershell -NoProfile -Command \"Get-ChildItem reports/all-blobs/*.zip -ErrorAction SilentlyContinue | Remove-Item -Force; Copy-Item reports/all-blobs/shard1/*.zip reports/all-blobs/ -Force; Copy-Item reports/all-blobs/shard2/*.zip reports/all-blobs/ -Force; npx playwright merge-reports --reporter=html ./reports/all-blobs\"",
+    "test:show-report": "playwright show-report",
+    "allure:generate": "allure generate reports/allure-results --clean --output reports/allure-report",
+    "allure:open": "allure open reports/allure-report",
+    "playwright:install": "playwright install chrome"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.16.0"
+  }
+}
