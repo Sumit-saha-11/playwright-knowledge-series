@@ -1,0 +1,22 @@
+{
+  "name": "day-11",
+  "version": "1.0.0",
+  "description": "A beginner-friendly Playwright Test learning project using data-driven register tests.",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:register": "playwright test tests/register.spec.js",
+    "test:register:headed": "playwright test tests/register.spec.js --headed --project=chromium --workers=1",
+    "test:register:headless": "playwright test tests/register.spec.js --project=chromium --workers=1",
+    "test:register:all:headed": "playwright test tests/register.spec.js --headed --workers=1",
+    "test:register:all:headless": "playwright test tests/register.spec.js --workers=1",
+    "test:show-report": "playwright show-report",
+    "playwright:install": "playwright install chrome"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "allure-playwright": "^3.16.0"
+  }
+}
