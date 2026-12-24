@@ -1,0 +1,28 @@
+{
+  "name": "day-8",
+  "version": "1.0.0",
+  "description": "A beginner-friendly Playwright Test learning project using Sauce Demo.",
+  "private": true,
+  "scripts": {
+    "test": "node scripts/run-tests-and-allure.js",
+    "test:steps": "playwright test tests/steps.spec.js",
+    "test:steps:headed": "playwright test tests/steps.spec.js --headed --project=chromium",
+    "test:steps:headless": "playwright test tests/steps.spec.js --project=chromium",
+    "test:attachments": "playwright test tests/attachments.spec.js",
+    "test:attachments:headed": "playwright test tests/attachments.spec.js --headed --project=chromium",
+    "test:attachments:headless": "playwright test tests/attachments.spec.js --project=chromium",
+    "test:show-report": "playwright show-report",
+    "allure:generate": "allure generate reports/allure-results --clean --output reports/allure-report",
+    "allure:open": "allure open reports/allure-report",
+    "test:allure": "node scripts/run-tests-and-allure.js --open",
+    "test:reports": "node scripts/run-tests-and-allure.js --open",
+    "playwright:install": "playwright install chrome"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.16.0"
+  }
+}

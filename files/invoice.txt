@@ -1,0 +1,2 @@
+Sample invoice attachment for the Playwright report.
+Customer: standard_user
