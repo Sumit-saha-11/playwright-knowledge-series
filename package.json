@@ -1,0 +1,22 @@
+{
+  "name": "day-10",
+  "version": "1.0.0",
+  "description": "A beginner-friendly Playwright Test learning project using Sauce Demo.",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:login": "playwright test tests/login.spec.js",
+    "test:login:headed": "playwright test tests/login.spec.js --headed --project=chromium",
+    "test:login:headless": "playwright test tests/login.spec.js --project=chromium",
+    "test:login:all:headed": "playwright test tests/login.spec.js --headed",
+    "test:login:all:headless": "playwright test tests/login.spec.js",
+    "test:show-report": "playwright show-report",
+    "playwright:install": "playwright install chrome"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "allure-playwright": "^3.16.0"
+  }
+}
