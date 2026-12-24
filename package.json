@@ -1,0 +1,17 @@
+{
+  "name": "day-9",
+  "version": "1.0.0",
+  "description": "A beginner-friendly Playwright Test learning project using Sauce Demo.",
+  "private": true,
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:headless": "npx playwright test"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "allure-playwright": "^3.16.0"
+  }
+}
