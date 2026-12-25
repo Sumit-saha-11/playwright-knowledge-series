@@ -1,0 +1,33 @@
+{
+  "name": "day-14",
+  "version": "1.0.0",
+  "description": "A beginner-friendly Playwright lesson on flaky tests and retries.",
+  "private": true,
+  "scripts": {
+    "test": "npm run test:headless",
+    "test:headless": "playwright test tests/flaky.spec.js",
+    "test:headed": "playwright test tests/flaky.spec.js --headed",
+    "test:chromium:headless": "playwright test tests/flaky.spec.js --project=chromium",
+    "test:chromium:headed": "playwright test tests/flaky.spec.js --project=chromium --headed",
+    "test:google-chrome:headless": "playwright test tests/flaky.spec.js --project=\"Google Chrome\"",
+    "test:google-chrome:headed": "playwright test tests/flaky.spec.js --project=\"Google Chrome\" --headed",
+    "test:firefox:headless": "playwright test tests/flaky.spec.js --project=firefox",
+    "test:firefox:headed": "playwright test tests/flaky.spec.js --project=firefox --headed",
+    "test:webkit:headless": "playwright test tests/flaky.spec.js --project=webkit",
+    "test:webkit:headed": "playwright test tests/flaky.spec.js --project=webkit --headed",
+    "test:error-examples:headless": "playwright test tests/retry-visibility-timeout.spec.js tests/retry-wrong-text.spec.js tests/retry-count-mismatch.spec.js tests/retry-strict-mode.spec.js --project=chromium",
+    "test:show-report": "playwright show-report",
+    "allure:generate": "allure generate reports/allure-results --clean --output reports/allure-report",
+    "allure:open": "allure open reports/allure-report",
+    "test:allure": "npm run test:headless && npm run allure:generate",
+    "test:reports": "npm run test:headless && npm run test:show-report",
+    "playwright:install": "playwright install chrome"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.16.0"
+  }
+}
