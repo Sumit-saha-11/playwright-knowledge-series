@@ -1,0 +1,42 @@
+{
+  "name": "day-15",
+  "version": "1.0.0",
+  "description": "A beginner-friendly Playwright Test learning project using CLI flags and suite organization.",
+  "private": true,
+  "scripts": {
+    "test": "set HEADED=false&& playwright test",
+    "test:list": "set HEADED=false&& playwright test --list",
+    "test:smoke": "set HEADED=false&& playwright test --config=playwright.suites.config.js --project=smoke",
+    "test:regression": "set HEADED=false&& playwright test --config=playwright.suites.config.js --project=regression",
+    "test:not-smoke": "set HEADED=false&& playwright test --grep-invert \"@smoke\"",
+    "test:suites:list": "set HEADED=false&& playwright test --config=playwright.suites.config.js --list",
+    "test:last-failed": "set HEADED=false&& playwright test --last-failed",
+    "test:repeat": "set HEADED=false&& playwright test --repeat-each=10",
+    "test:max-failures": "set HEADED=false&& playwright test --max-failures=2",
+    "test:chromium:headless": "set HEADED=false&& playwright test --project=chromium",
+    "test:chromium:headed": "playwright test --headed --project=chromium",
+    "test:chrome:headless": "set HEADED=false&& playwright test --project=\"Google Chrome\"",
+    "test:chrome:headed": "playwright test --headed --project=\"Google Chrome\"",
+    "test:firefox:headless": "set HEADED=false&& playwright test --project=firefox",
+    "test:firefox:headed": "playwright test --headed --project=firefox",
+    "test:webkit:headless": "set HEADED=false&& playwright test --project=webkit",
+    "test:webkit:headed": "playwright test --headed --project=webkit",
+    "test:smoke:headless": "set HEADED=false&& playwright test --config=playwright.suites.config.js --project=smoke",
+    "test:smoke:headed": "playwright test --config=playwright.suites.config.js --project=smoke --headed",
+    "test:regression:headless": "set HEADED=false&& playwright test --config=playwright.suites.config.js --project=regression",
+    "test:regression:headed": "playwright test --config=playwright.suites.config.js --project=regression --headed",
+    "test:show-report": "playwright show-report",
+    "allure:generate": "allure generate reports/allure-results --clean --output reports/allure-report",
+    "allure:open": "allure open reports/allure-report",
+    "test:allure": "node scripts/run-tests-and-allure.js --open",
+    "test:reports": "node scripts/run-tests-and-allure.js --open",
+    "playwright:install": "playwright install chromium chrome firefox webkit"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.16.0"
+  }
+}
