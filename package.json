@@ -1,0 +1,28 @@
+{
+  "name": "day-7",
+  "version": "1.0.0",
+  "description": "A beginner-friendly Playwright Test learning project with browser and API examples.",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:api-order:headless": "set HEADED=false&& playwright test tests/api-order.spec.js",
+    "test:api-order:headed": "set HEADED=true&& playwright test tests/api-order.spec.js --headed",
+    "test:api-order:chromium:headless": "set HEADED=false&& playwright test tests/api-order.spec.js --project=chromium",
+    "test:api-order:chromium:headed": "set HEADED=true&& playwright test tests/api-order.spec.js --project=chromium --headed",
+    "test:api-order:chrome:headless": "set HEADED=false&& playwright test tests/api-order.spec.js --project=google-chrome",
+    "test:api-order:chrome:headed": "set HEADED=true&& playwright test tests/api-order.spec.js --project=google-chrome --headed",
+    "test:api-order:firefox:headless": "set HEADED=false&& playwright test tests/api-order.spec.js --project=firefox",
+    "test:api-order:firefox:headed": "set HEADED=true&& playwright test tests/api-order.spec.js --project=firefox --headed",
+    "test:api-order:webkit:headless": "set HEADED=false&& playwright test tests/api-order.spec.js --project=webkit",
+    "test:api-order:webkit:headed": "set HEADED=true&& playwright test tests/api-order.spec.js --project=webkit --headed",
+    "test:report": "playwright show-report",
+    "playwright:install": "playwright install chrome"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "allure-playwright": "^3.16.0",
+    "dotenv": "^18.0.10"
+  }
+}
