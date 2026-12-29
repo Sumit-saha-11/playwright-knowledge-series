@@ -1,0 +1,25 @@
+{
+  "name": "day-18",
+  "version": "1.0.0",
+  "description": "A beginner-friendly Playwright lesson for traces, screenshots, and video.",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:trace:headed": "set HEADED=true&& playwright test tests/trace-demo.spec.js --project=chromium",
+    "test:trace:headless": "set HEADED=false&& playwright test tests/trace-demo.spec.js --project=chromium",
+    "test:chrome:headed": "set HEADED=true&& playwright test tests/trace-demo.spec.js --project=\"Google Chrome\"",
+    "test:chrome:headless": "set HEADED=false&& playwright test tests/trace-demo.spec.js --project=\"Google Chrome\"",
+    "test:firefox:headed": "set HEADED=true&& playwright test tests/trace-demo.spec.js --project=firefox",
+    "test:firefox:headless": "set HEADED=false&& playwright test tests/trace-demo.spec.js --project=firefox",
+    "test:webkit:headed": "set HEADED=true&& playwright test tests/trace-demo.spec.js --project=webkit",
+    "test:webkit:headless": "set HEADED=false&& playwright test tests/trace-demo.spec.js --project=webkit",
+    "test:report": "playwright show-report",
+    "playwright:install": "playwright install chrome firefox webkit"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "allure-playwright": "^3.16.0"
+  }
+}

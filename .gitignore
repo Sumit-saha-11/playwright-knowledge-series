@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Playwright generated output
+test-results/
+playwright-report/
+reports/
+
+# Environment and local files
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
