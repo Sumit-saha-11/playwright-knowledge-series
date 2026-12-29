@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Playwright generated output
+test-results/
+playwright-report/
+reports/
+playwright/.cache/
+blob-report/
+
+# Allure generated output
+allure-results/
+allure-report/
+
+# Environment and local files
+.env
+.env.*
+!.env.example
+npm-debug.log*
+*.log
+
+# Temporary and tool cache files
+.cache/
+coverage/
+*.local
+*.tmp
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
