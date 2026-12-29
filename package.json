@@ -1,0 +1,27 @@
+{
+  "name": "day-17",
+  "version": "1.0.0",
+  "description": "A beginner-friendly Playwright Test learning project for Day 17: Codegen, UI Mode and Inspector.",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:register:chromium:headed": "playwright test tests/register-codegen.spec.js --headed --project=chromium",
+    "test:register:chromium:headless": "playwright test tests/register-codegen.spec.js --project=chromium",
+    "test:register:chrome:headed": "playwright test tests/register-codegen.spec.js --headed --project=google-chrome",
+    "test:register:chrome:headless": "playwright test tests/register-codegen.spec.js --project=google-chrome",
+    "test:register:firefox:headed": "playwright test tests/register-codegen.spec.js --headed --project=firefox",
+    "test:register:firefox:headless": "playwright test tests/register-codegen.spec.js --project=firefox",
+    "test:register:webkit:headed": "playwright test tests/register-codegen.spec.js --headed --project=webkit",
+    "test:register:webkit:headless": "playwright test tests/register-codegen.spec.js --project=webkit",
+    "test:register:ui": "playwright test tests/register-codegen.spec.js --ui",
+    "test:register:debug": "playwright test tests/register-codegen.spec.js --debug",
+    "test:report": "playwright show-report",
+    "playwright:install": "playwright install chromium chrome firefox webkit"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "allure-playwright": "^3.16.0"
+  }
+}
