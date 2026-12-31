@@ -1,0 +1,27 @@
+{
+  "name": "day-21",
+  "version": "1.0.0",
+  "description": "A beginner-friendly Playwright authentication reuse lesson using storageState.",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:day21": "playwright test",
+    "test:day21:chromium:headless": "playwright test --project=chromium",
+    "test:day21:chromium:headed": "playwright test --headed --project=chromium",
+    "test:day21:firefox:headless": "playwright test --project=firefox",
+    "test:day21:firefox:headed": "playwright test --headed --project=firefox",
+    "test:day21:webkit:headless": "playwright test --project=webkit",
+    "test:day21:webkit:headed": "playwright test --headed --project=webkit",
+    "test:report": "playwright show-report",
+    "playwright:install": "playwright install chrome firefox webkit"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "allure-playwright": "^3.16.0"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  }
+}
