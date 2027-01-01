@@ -86,6 +86,12 @@ The Data-Driven Tests and Environment Configuration implementation is available 
 
 https://github.com/Sumit-saha-11/playwright-knowledge-series/tree/data-driven-tests-with-environment-configuration
 
+## Day 12 Branch
+
+The Configuration, Dependencies, and Global Setup implementation is available on:
+
+https://github.com/Sumit-saha-11/playwright-knowledge-series/tree/config-dependencies-global-setup
+
 ## Author
 
 - LinkedIn: https://www.linkedin.com/in/sumit-saha11
