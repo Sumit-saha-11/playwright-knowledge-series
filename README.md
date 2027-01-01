@@ -92,6 +92,12 @@ The Configuration, Dependencies, and Global Setup implementation is available on
 
 https://github.com/Sumit-saha-11/playwright-knowledge-series/tree/config-dependencies-global-setup
 
+## Day 13 Branch
+
+The Reporters and Merged Reports implementation is available on:
+
+https://github.com/Sumit-saha-11/playwright-knowledge-series/tree/reporters-merged-reports
+
 ## Author
 
 - LinkedIn: https://www.linkedin.com/in/sumit-saha11
