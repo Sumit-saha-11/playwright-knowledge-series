@@ -1,0 +1,40 @@
+{
+  "name": "day-23",
+  "version": "1.0.0",
+  "description": "A beginner-friendly Playwright visual and accessibility testing lesson.",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:hooks": "playwright test tests/hooks.spec.js",
+    "test:tags": "playwright test tests/tags.spec.js",
+    "test:hooks:headed": "playwright test tests/hooks.spec.js --headed --project=chromium",
+    "test:hooks:headless": "playwright test tests/hooks.spec.js --project=chromium",
+    "test:tags:headed": "playwright test tests/tags.spec.js --headed --project=chromium",
+    "test:tags:headless": "playwright test tests/tags.spec.js --project=chromium",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:slow": "playwright test --grep @slow",
+    "test:not-smoke": "playwright test --grep-invert @smoke",
+    "test:annotations": "playwright test tests/annotations.spec.js",
+    "test:annotations:headed": "playwright test tests/annotations.spec.js --headed --project=chromium",
+    "test:annotations:headless": "playwright test tests/annotations.spec.js --project=chromium",
+    "test:organize:headed": "playwright test tests/organize.spec.js --headed --project=chromium",
+    "test:organize:headless": "playwright test tests/organize.spec.js --project=chromium",
+    "test:visual:chromium:headed": "playwright test tests/visual.spec.js --project=chromium --headed",
+    "test:visual:chromium:headless": "playwright test tests/visual.spec.js --project=chromium",
+    "test:visual:google-chrome:headed": "playwright test tests/visual.spec.js --project=google-chrome --headed",
+    "test:visual:google-chrome:headless": "playwright test tests/visual.spec.js --project=google-chrome",
+    "test:visual:firefox:headed": "playwright test tests/visual.spec.js --project=firefox --headed",
+    "test:visual:firefox:headless": "playwright test tests/visual.spec.js --project=firefox",
+    "test:visual:webkit:headed": "playwright test tests/visual.spec.js --project=webkit --headed",
+    "test:visual:webkit:headless": "playwright test tests/visual.spec.js --project=webkit",
+    "test:report": "playwright show-report",
+    "playwright:install": "playwright install chrome"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "allure-playwright": "^3.16.0"
+  }
+}
