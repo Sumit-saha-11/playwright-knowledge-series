@@ -1,0 +1,36 @@
+{
+  "name": "day-24",
+  "version": "1.0.0",
+  "description": "A beginner-friendly Playwright lesson about tabs, frames, files, and dialogs.",
+  "private": true,
+  "scripts": {
+    "test": "node scripts/run-tests-and-allure.js",
+    "test:day24:chromium:headed": "playwright test tests/tabs-frames-files-dialogs.spec.js --headed --project=chromium",
+    "test:day24:chromium:headless": "playwright test tests/tabs-frames-files-dialogs.spec.js --project=chromium",
+    "test:day24:google-chrome:headed": "playwright test tests/tabs-frames-files-dialogs.spec.js --headed --project=\"Google Chrome\"",
+    "test:day24:google-chrome:headless": "playwright test tests/tabs-frames-files-dialogs.spec.js --project=\"Google Chrome\"",
+    "test:day24:firefox:headed": "playwright test tests/tabs-frames-files-dialogs.spec.js --headed --project=firefox",
+    "test:day24:firefox:headless": "playwright test tests/tabs-frames-files-dialogs.spec.js --project=firefox",
+    "test:day24:webkit:headed": "playwright test tests/tabs-frames-files-dialogs.spec.js --headed --project=webkit",
+    "test:day24:webkit:headless": "playwright test tests/tabs-frames-files-dialogs.spec.js --project=webkit",
+    "test:steps": "playwright test tests/steps.spec.js",
+    "test:steps:headed": "playwright test tests/steps.spec.js --headed --project=chromium",
+    "test:steps:headless": "playwright test tests/steps.spec.js --project=chromium",
+    "test:attachments": "playwright test tests/attachments.spec.js",
+    "test:attachments:headed": "playwright test tests/attachments.spec.js --headed --project=chromium",
+    "test:attachments:headless": "playwright test tests/attachments.spec.js --project=chromium",
+    "test:show-report": "playwright show-report",
+    "allure:generate": "allure generate reports/allure-results --clean --output reports/allure-report",
+    "allure:open": "allure open reports/allure-report",
+    "test:allure": "node scripts/run-tests-and-allure.js --open",
+    "test:reports": "node scripts/run-tests-and-allure.js --open",
+    "playwright:install": "playwright install chrome"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.16.0"
+  }
+}
