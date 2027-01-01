@@ -1,0 +1,28 @@
+{
+  "name": "day-22",
+  "version": "1.0.0",
+  "description": "Day 22 Playwright lesson covering parallel runs, workers, sharding, shuffle and locks.",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium:headed": "playwright test --headed --project=chromium",
+    "test:chromium:headless": "playwright test --project=chromium",
+    "test:parallel": "playwright test tests/parallel.spec.js",
+    "test:parallel:headed": "playwright test tests/parallel.spec.js --headed --project=chromium",
+    "test:parallel:headless": "playwright test tests/parallel.spec.js --project=chromium",
+    "test:parallel:workers1": "playwright test tests/parallel.spec.js --workers=1",
+    "test:parallel:workers2": "playwright test tests/parallel.spec.js --workers=2",
+    "test:parallel:shard": "playwright test tests/parallel.spec.js --shard=1/2",
+    "test:parallel:shuffle": "playwright test tests/parallel.spec.js --shuffle",
+    "test:serial": "playwright test tests/serial.spec.js",
+    "test:serial:headed": "playwright test tests/serial.spec.js --headed --project=chromium",
+    "test:serial:headless": "playwright test tests/serial.spec.js --project=chromium",
+    "test:report": "playwright show-report"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "allure-playwright": "^3.16.0"
+  }
+}
